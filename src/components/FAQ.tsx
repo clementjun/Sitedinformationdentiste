@@ -1,6 +1,7 @@
 import { ArrowLeft, HelpCircle } from "lucide-react";
 import { Button } from "./ui/button";
 import { Card } from "./ui/card";
+import { useEffect } from "react";
 import {
   Accordion,
   AccordionContent,
@@ -12,7 +13,45 @@ interface FAQProps {
   onBack: () => void;
 }
 
+const faqData = [
+  {
+    question: "Quels sont vos tarifs ?",
+    answer: "Les tarifs de ces soins seront déterminés à l'issue du diagnostic posé, donc à la suite de la consultation de \"BILAN DENTAIRE\". Mais sachez que avant toute intervention technique, un DEVIS vous sera remis. Aucune intervention ne sera entreprise sans votre accord et acceptation du devis."
+  },
+  {
+    question: "Êtes-vous remboursé par la sécurité sociale ?",
+    answer: "La sécurité sociale ne rembourse qu'en partie les soins de parodontie, nous pouvons vous fournir une facture à destinée à votre mutuelle qui pourra, le cas échéant, vous prendre en charge partiellement conformément à votre contrat de garanties."
+  },
+  {
+    question: "Pourquoi suivre une thérapie ? En quoi ça m'aidera ?",
+    answer: "Vous l'aurez compris, le but de cette thérapie est de vous aider à recouvrer une bonne santé parodontale - de faire disparaître tous ces symptômes qui vous empoisonnent la vie de tous les jours et qui nuisent également à votre santé générale. La Parodontite est une maladie d'origine bactérienne qui se soigne et se guérit. Ce qui est pour vous une bonne nouvelle."
+  }
+];
+
 export function FAQ({ onBack }: FAQProps) {
+  useEffect(() => {
+    // Add FAQ Schema for SEO
+    const script = document.createElement('script');
+    script.type = 'application/ld+json';
+    script.innerHTML = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": faqData.map(faq => ({
+        "@type": "Question",
+        "name": faq.question,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": faq.answer
+        }
+      }))
+    });
+    document.head.appendChild(script);
+
+    return () => {
+      document.head.removeChild(script);
+    };
+  }, []);
+
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}

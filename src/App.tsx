@@ -1,5 +1,6 @@
 import { Header } from "./components/Header";
 import { Hero } from "./components/Hero";
+import { TherapieHighlight } from "./components/TherapieHighlight";
 import { Services } from "./components/Services";
 import { About } from "./components/About";
 import { Contact } from "./components/Contact";
@@ -114,7 +115,8 @@ export default function App() {
     <div className="min-h-screen">
       <Header onFAQClick={handleFAQClick} />
       <main>
-        <Hero />
+        <Hero onServiceClick={handleServiceClick} />
+        <TherapieHighlight onServiceClick={handleServiceClick} />
         <Services onServiceClick={handleServiceClick} />
         <About />
         <Contact />

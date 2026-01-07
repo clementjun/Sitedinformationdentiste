@@ -22,13 +22,28 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="py-16 lg:py-24 bg-secondary/30">
+    <section id="contact" className="py-16 lg:py-24 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Header with strong CTA */}
         <div className="text-center max-w-3xl mx-auto mb-12">
-          <h2>Contactez-nous</h2>
-          <p className="text-muted-foreground mt-4">
-            N'hésitez pas à nous contacter pour toute question ou pour prendre rendez-vous.
+          <h2 className="mb-4">Prêt à retrouver un sourire sain ?</h2>
+          <p className="text-xl text-muted-foreground mb-8">
+            Prenez rendez-vous dès aujourd'hui pour une consultation personnalisée
           </p>
+          <Button 
+            size="lg" 
+            className="text-lg px-8"
+            asChild
+          >
+            <a
+              href="https://www.doctolib.fr/dentiste/noisy-le-roi/marie-madeleine-junes-versailles/booking/motives?specialityId=1&telehealth=false&placeId=practice-69006&pid=practice-69006&profile_skipped=true&bookingFunnelSource=external_referral"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Calendar className="mr-2" size={20} />
+              Réserver sur Doctolib
+            </a>
+          </Button>
         </div>
 
         <div className="grid lg:grid-cols-2 gap-8">
@@ -98,7 +113,9 @@ export function Contact() {
           </div>
 
           {/* Contact Form */}
-          <Card className="p-6">
+          <Card className="p-6 shadow-lg">
+            <h3 className="text-xl mb-2">Ou envoyez-nous un message</h3>
+            <p className="text-sm text-muted-foreground mb-6">Nous vous répondrons dans les plus brefs délais</p>
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
                 <Label htmlFor="name">Nom complet</Label>

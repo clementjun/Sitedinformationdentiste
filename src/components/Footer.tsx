@@ -70,6 +70,14 @@ export function Footer({ onServiceClick }: FooterProps = {}) {
             <ul className="space-y-2 text-white/70">
               <li>
                 <button
+                  onClick={() => handleServiceClick("therapie-parodontale")}
+                  className="hover:text-white transition-colors"
+                >
+                  Thérapie parodontale
+                </button>
+              </li>
+              <li>
+                <button
                   onClick={() => handleServiceClick("assainissement-parodontal")}
                   className="hover:text-white transition-colors"
                 >
