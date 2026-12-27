@@ -44,10 +44,10 @@ export function Header() {
         <div className="flex justify-between items-center h-16">
           <Link to="/" className="flex items-center gap-3 text-foreground">
             <img src={logo} alt="" className="h-10 w-auto" />
-            <span className="font-medium">Dr M. M Junes</span>
+            <span className="font-medium whitespace-nowrap">Dr M. M Junes</span>
           </Link>
 
-          <div className="hidden md:flex items-center gap-5 lg:gap-8">
+          <div className="hidden min-[900px]:flex items-center gap-5 lg:gap-8 whitespace-nowrap">
             {links("py-2 text-foreground hover:text-primary transition-colors")}
             <BookingButton />
           </div>
@@ -58,14 +58,14 @@ export function Header() {
             aria-label={menuOpen ? "Fermer le menu" : "Ouvrir le menu"}
             aria-expanded={menuOpen}
             aria-controls="menu-mobile"
-            className="md:hidden p-2.5 -mr-2.5 text-foreground hover:text-primary transition-colors"
+            className="min-[900px]:hidden p-2.5 -mr-2.5 text-foreground hover:text-primary transition-colors"
           >
             {menuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
 
         {menuOpen && (
-          <div id="menu-mobile" className="md:hidden pb-4">
+          <div id="menu-mobile" className="min-[900px]:hidden pb-4">
             {links(
               "block px-4 py-3 text-foreground hover:text-primary hover:bg-secondary/50 rounded transition-colors",
             )}

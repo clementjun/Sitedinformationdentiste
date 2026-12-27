@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
-import { MapPin, Phone, Mail, Calendar } from "lucide-react";
-import { DOCTOLIB_URL, EMAIL, PHONE_HREF, PHONE_LABEL } from "../contact";
+import { MapPin, Phone, Mail } from "lucide-react";
+import { EMAIL, PHONE_HREF, PHONE_LABEL } from "../contact";
 import { BookingButton } from "./BookingButton";
 import { Card } from "./ui/card";
 import { Button } from "./ui/button";
@@ -30,10 +30,10 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="py-16 lg:py-24 bg-white">
+    <section id="contact" className="py-12 lg:py-24 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header with strong CTA */}
-        <div className="text-center max-w-3xl mx-auto mb-12">
+        <div className="text-center max-w-3xl mx-auto mb-8 lg:mb-12">
           <h2 className="mb-4">Prêt à retrouver un sourire sain ?</h2>
           <p className="text-lg lg:text-xl text-muted-foreground mb-8">
             Prenez rendez-vous dès aujourd'hui pour une consultation personnalisée
@@ -41,10 +41,10 @@ export function Contact() {
           <BookingButton size="lg">Réserver sur Doctolib</BookingButton>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-8">
+        <div className="grid lg:grid-cols-2 gap-6 lg:gap-8 lg:items-start">
           {/* Contact Info */}
           <div className="space-y-6">
-            <Card className="p-6 space-y-6">
+            <Card className="p-5 sm:p-6">
               <div className="flex items-start gap-4">
                 <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
                   <MapPin className="w-5 h-5 text-primary" />
@@ -96,36 +96,11 @@ export function Contact() {
                   </a>
                 </div>
               </div>
-
-              <div className="flex items-start gap-4">
-                <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
-                  <Calendar className="w-5 h-5 text-primary" />
-                </div>
-                <div>
-                  <h3 className="mb-1">Prendre rendez-vous</h3>
-                  <a
-                    href={DOCTOLIB_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-primary hover:underline inline-flex items-center gap-2"
-                  >
-                    Réserver sur Doctolib
-                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
-                      />
-                    </svg>
-                  </a>
-                </div>
-              </div>
             </Card>
           </div>
 
           {/* Contact Form */}
-          <Card className="p-6 shadow-lg">
+          <Card className="p-5 sm:p-6 gap-0 shadow-sm lg:shadow-lg">
             <h3 className="text-xl mb-2">Ou envoyez-nous un message</h3>
             <p className="text-sm text-muted-foreground mb-6">
               Nous vous répondrons dans les plus brefs délais

@@ -48,7 +48,7 @@ function Site() {
   useScrollManager();
 
   return (
-    <div className="min-h-screen flex flex-col pb-[calc(4.5rem+env(safe-area-inset-bottom))] md:pb-0">
+    <div className="min-h-screen flex flex-col pb-[calc(4.5rem+env(safe-area-inset-bottom))] min-[900px]:pb-0">
       <Header />
       <main key={pathname} className="page-enter flex-1">
         <Routes>
