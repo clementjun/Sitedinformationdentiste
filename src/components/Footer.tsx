@@ -2,17 +2,15 @@ import { MapPin, Phone, Mail } from "lucide-react";
 import logo from "figma:asset/615e2b865a86e007cde88814c878b231bcbd7008.png";
 
 interface FooterProps {
+  onSectionClick?: (sectionId: string) => void;
   onServiceClick?: (serviceId: string) => void;
 }
 
-export function Footer({ onServiceClick }: FooterProps = {}) {
+export function Footer({ onServiceClick, onSectionClick }: FooterProps = {}) {
   const currentYear = new Date().getFullYear();
 
   const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
+    onSectionClick?.(id);
   };
 
   const handleServiceClick = (serviceId: string) => {

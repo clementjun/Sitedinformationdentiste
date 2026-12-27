@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { MapPin, Phone, Mail, Calendar } from "lucide-react";
 import { Card } from "./ui/card";
 import { Button } from "./ui/button";
@@ -6,19 +7,24 @@ import { Textarea } from "./ui/textarea";
 import { Label } from "./ui/label";
 
 export function Contact() {
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    
-    const formData = new FormData(e.currentTarget);
-    const name = formData.get('name');
-    const email = formData.get('email');
-    const phone = formData.get('phone');
-    const message = formData.get('message');
-    
-    const subject = `Demande de contact - ${name}`;
-    const body = `Nom: ${name}%0D%0AEmail: ${email}%0D%0ATéléphone: ${phone}%0D%0A%0D%0AMessage:%0D%0A${message}`;
-    
-    window.location.href = `mailto:drjunesmarie@gmail.com?subject=${subject}&body=${body}`;
+    const form = e.currentTarget;
+    setStatus("sending");
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+      });
+      if (!response.ok) throw new Error(String(response.status));
+      form.reset();
+      setStatus("sent");
+    } catch {
+      setStatus("error");
+    }
   };
 
   return (
@@ -163,9 +169,29 @@ export function Contact() {
                 />
               </div>
 
-              <Button type="submit" className="w-full">
-                Envoyer le message
+              <div className="hidden" aria-hidden="true">
+                <label htmlFor="website">Ne pas remplir</label>
+                <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+              </div>
+
+              <Button type="submit" className="w-full" disabled={status === "sending"}>
+                {status === "sending" ? "Envoi en cours…" : "Envoyer le message"}
               </Button>
+
+              <div role="status">
+                {status === "sent" && (
+                  <p className="text-primary">Votre message a bien été envoyé. Merci !</p>
+                )}
+                {status === "error" && (
+                  <p style={{ color: "var(--destructive)" }}>
+                    Votre message n'a pas pu être envoyé. Écrivez-nous à{" "}
+                    <a href="mailto:drjunesmarie@gmail.com" style={{ textDecoration: "underline" }}>
+                      drjunesmarie@gmail.com
+                    </a>{" "}
+                    ou appelez le 06 51 81 72 64.
+                  </p>
+                )}
+              </div>
             </form>
           </Card>
         </div>

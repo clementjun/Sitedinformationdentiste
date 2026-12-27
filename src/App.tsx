@@ -11,7 +11,7 @@ import { EsthetiqueDentaire } from "./components/EsthetiqueDentaire";
 import { TherapieParodontale } from "./components/TherapieParodontale";
 import { AlignementDentaire } from "./components/AlignementDentaire";
 import { FAQ } from "./components/FAQ";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState<string>("home");
@@ -21,15 +21,21 @@ export default function App() {
     window.scrollTo(0, 0);
   };
 
-  const handleBackToHome = () => {
+  // Section de l'accueil à atteindre une fois la page d'accueil affichée
+  const [pendingSection, setPendingSection] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (currentPage !== "home" || !pendingSection) return;
+    document.getElementById(pendingSection)?.scrollIntoView({ behavior: "smooth" });
+    setPendingSection(null);
+  }, [currentPage, pendingSection]);
+
+  const handleSectionClick = (sectionId: string) => {
     setCurrentPage("home");
-    setTimeout(() => {
-      const servicesSection = document.getElementById("services");
-      if (servicesSection) {
-        servicesSection.scrollIntoView({ behavior: "smooth" });
-      }
-    }, 100);
+    setPendingSection(sectionId);
   };
+
+  const handleBackToHome = () => handleSectionClick("services");
 
   const handleFAQClick = () => {
     setCurrentPage("faq");
@@ -39,14 +45,14 @@ export default function App() {
   if (currentPage === "assainissement-parodontal") {
     return (
       <div className="min-h-screen">
-        <Header onFAQClick={handleFAQClick} />
+        <Header onFAQClick={handleFAQClick} onSectionClick={handleSectionClick} />
         <main>
           <AssainissementParodontal 
             onBack={handleBackToHome}
             onNavigateToTherapie={() => handleServiceClick("therapie-parodontale")}
           />
         </main>
-        <Footer onServiceClick={handleServiceClick} />
+        <Footer onServiceClick={handleServiceClick} onSectionClick={handleSectionClick} />
       </div>
     );
   }
@@ -54,11 +60,11 @@ export default function App() {
   if (currentPage === "therapie-parodontale") {
     return (
       <div className="min-h-screen">
-        <Header onFAQClick={handleFAQClick} />
+        <Header onFAQClick={handleFAQClick} onSectionClick={handleSectionClick} />
         <main>
           <TherapieParodontale onBack={handleBackToHome} />
         </main>
-        <Footer onServiceClick={handleServiceClick} />
+        <Footer onServiceClick={handleServiceClick} onSectionClick={handleSectionClick} />
       </div>
     );
   }
@@ -66,11 +72,11 @@ export default function App() {
   if (currentPage === "soins-preventifs") {
     return (
       <div className="min-h-screen">
-        <Header onFAQClick={handleFAQClick} />
+        <Header onFAQClick={handleFAQClick} onSectionClick={handleSectionClick} />
         <main>
           <SoinsPreventifs onBack={handleBackToHome} />
         </main>
-        <Footer onServiceClick={handleServiceClick} />
+        <Footer onServiceClick={handleServiceClick} onSectionClick={handleSectionClick} />
       </div>
     );
   }
@@ -78,11 +84,11 @@ export default function App() {
   if (currentPage === "esthetique-dentaire") {
     return (
       <div className="min-h-screen">
-        <Header onFAQClick={handleFAQClick} />
+        <Header onFAQClick={handleFAQClick} onSectionClick={handleSectionClick} />
         <main>
           <EsthetiqueDentaire onBack={handleBackToHome} />
         </main>
-        <Footer onServiceClick={handleServiceClick} />
+        <Footer onServiceClick={handleServiceClick} onSectionClick={handleSectionClick} />
       </div>
     );
   }
@@ -90,11 +96,11 @@ export default function App() {
   if (currentPage === "alignement-dentaire") {
     return (
       <div className="min-h-screen">
-        <Header onFAQClick={handleFAQClick} />
+        <Header onFAQClick={handleFAQClick} onSectionClick={handleSectionClick} />
         <main>
           <AlignementDentaire onBack={handleBackToHome} />
         </main>
-        <Footer onServiceClick={handleServiceClick} />
+        <Footer onServiceClick={handleServiceClick} onSectionClick={handleSectionClick} />
       </div>
     );
   }
@@ -102,18 +108,18 @@ export default function App() {
   if (currentPage === "faq") {
     return (
       <div className="min-h-screen">
-        <Header onFAQClick={handleFAQClick} />
+        <Header onFAQClick={handleFAQClick} onSectionClick={handleSectionClick} />
         <main>
           <FAQ onBack={handleBackToHome} />
         </main>
-        <Footer onServiceClick={handleServiceClick} />
+        <Footer onServiceClick={handleServiceClick} onSectionClick={handleSectionClick} />
       </div>
     );
   }
 
   return (
     <div className="min-h-screen">
-      <Header onFAQClick={handleFAQClick} />
+      <Header onFAQClick={handleFAQClick} onSectionClick={handleSectionClick} />
       <main>
         <Hero onServiceClick={handleServiceClick} />
         <TherapieHighlight onServiceClick={handleServiceClick} />
@@ -121,7 +127,7 @@ export default function App() {
         <About />
         <Contact />
       </main>
-      <Footer onServiceClick={handleServiceClick} />
+      <Footer onServiceClick={handleServiceClick} onSectionClick={handleSectionClick} />
     </div>
   );
 }

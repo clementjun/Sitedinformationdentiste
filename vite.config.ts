@@ -17,9 +17,9 @@
         'next-themes@0.4.6': 'next-themes',
         'lucide-react@0.487.0': 'lucide-react',
         'input-otp@1.4.2': 'input-otp',
-        'figma:asset/9a767330e25b207269a20a503f58285f793dd720.png': path.resolve(__dirname, './src/assets/9a767330e25b207269a20a503f58285f793dd720.png'),
+        'figma:asset/9a767330e25b207269a20a503f58285f793dd720.png': path.resolve(__dirname, './src/assets/9a767330e25b207269a20a503f58285f793dd720.jpg'),
         'figma:asset/615e2b865a86e007cde88814c878b231bcbd7008.png': path.resolve(__dirname, './src/assets/615e2b865a86e007cde88814c878b231bcbd7008.png'),
-        'figma:asset/604935c4dadc2e0a5c5a9209426e44aa8e5eb7dc.png': path.resolve(__dirname, './src/assets/604935c4dadc2e0a5c5a9209426e44aa8e5eb7dc.png'),
+        'figma:asset/604935c4dadc2e0a5c5a9209426e44aa8e5eb7dc.png': path.resolve(__dirname, './src/assets/604935c4dadc2e0a5c5a9209426e44aa8e5eb7dc.jpg'),
         'embla-carousel-react@8.6.0': 'embla-carousel-react',
         'cmdk@1.1.1': 'cmdk',
         'class-variance-authority@0.7.1': 'class-variance-authority',
@@ -55,6 +55,7 @@
     build: {
       target: 'esnext',
       outDir: 'build',
+      rollupOptions: { output: { entryFileNames: 'assets/main-[hash].js' } },
     },
     server: {
       port: 3000,

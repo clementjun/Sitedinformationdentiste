@@ -4,18 +4,16 @@ import { Button } from "./ui/button";
 import logo from "figma:asset/615e2b865a86e007cde88814c878b231bcbd7008.png";
 
 interface HeaderProps {
+  onSectionClick?: (sectionId: string) => void;
   onFAQClick?: () => void;
 }
 
-export function Header({ onFAQClick }: HeaderProps = {}) {
+export function Header({ onFAQClick, onSectionClick }: HeaderProps = {}) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-      setMobileMenuOpen(false);
-    }
+    onSectionClick?.(id);
+    setMobileMenuOpen(false);
   };
 
   const handleFAQClick = () => {
