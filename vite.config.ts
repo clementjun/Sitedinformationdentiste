@@ -1,10 +1,12 @@
 
   import { defineConfig } from 'vite';
   import react from '@vitejs/plugin-react-swc';
+  import tailwindcss from '@tailwindcss/vite';
   import path from 'path';
+  import { staticPages } from './scripts/static-pages';
 
   export default defineConfig({
-    plugins: [react()],
+    plugins: [react(), tailwindcss(), staticPages()],
     resolve: {
       extensions: ['.js', '.jsx', '.ts', '.tsx', '.json'],
       alias: {

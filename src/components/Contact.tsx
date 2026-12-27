@@ -1,5 +1,7 @@
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import { MapPin, Phone, Mail, Calendar } from "lucide-react";
+import { DOCTOLIB_URL, EMAIL, PHONE_HREF, PHONE_LABEL } from "../contact";
+import { BookingButton } from "./BookingButton";
 import { Card } from "./ui/card";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
@@ -9,7 +11,7 @@ import { Label } from "./ui/label";
 export function Contact() {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = e.currentTarget;
     setStatus("sending");
@@ -33,23 +35,10 @@ export function Contact() {
         {/* Header with strong CTA */}
         <div className="text-center max-w-3xl mx-auto mb-12">
           <h2 className="mb-4">Prêt à retrouver un sourire sain ?</h2>
-          <p className="text-xl text-muted-foreground mb-8">
+          <p className="text-lg lg:text-xl text-muted-foreground mb-8">
             Prenez rendez-vous dès aujourd'hui pour une consultation personnalisée
           </p>
-          <Button 
-            size="lg" 
-            className="text-lg px-8"
-            asChild
-          >
-            <a
-              href="https://www.doctolib.fr/dentiste/noisy-le-roi/marie-madeleine-junes-versailles/booking/motives?specialityId=1&telehealth=false&placeId=practice-69006&pid=practice-69006&profile_skipped=true&bookingFunnelSource=external_referral"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <Calendar className="mr-2" size={20} />
-              Réserver sur Doctolib
-            </a>
-          </Button>
+          <BookingButton size="lg">Réserver sur Doctolib</BookingButton>
         </div>
 
         <div className="grid lg:grid-cols-2 gap-8">
@@ -63,14 +52,19 @@ export function Contact() {
                 <div>
                   <h3 className="mb-1">Adresses</h3>
                   <p className="text-muted-foreground">
-                    Cabinet Dentaire<br />
-                    37 rue des États Généraux<br />
-                    78000 Versailles<br />
+                    Cabinet Dentaire
+                    <br />
+                    37 rue des États Généraux
+                    <br />
+                    78000 Versailles
+                    <br />
                     (tous les mardis)
                   </p>
                   <p className="text-muted-foreground mt-3">
-                    4 rue André Lebourblanc<br />
-                    78590 Noisy le Roi<br />
+                    4 rue André Lebourblanc
+                    <br />
+                    78590 Noisy le Roi
+                    <br />
                     (tous les lundis)
                   </p>
                 </div>
@@ -82,7 +76,9 @@ export function Contact() {
                 </div>
                 <div>
                   <h3 className="mb-1">Téléphone</h3>
-                  <p className="text-muted-foreground">06 51 81 72 64</p>
+                  <a href={PHONE_HREF} className="text-primary hover:underline underline-offset-4">
+                    {PHONE_LABEL}
+                  </a>
                 </div>
               </div>
 
@@ -92,7 +88,12 @@ export function Contact() {
                 </div>
                 <div>
                   <h3 className="mb-1">Email</h3>
-                  <p className="text-muted-foreground">drjunesmarie@gmail.com</p>
+                  <a
+                    href={`mailto:${EMAIL}`}
+                    className="text-primary hover:underline underline-offset-4"
+                  >
+                    {EMAIL}
+                  </a>
                 </div>
               </div>
 
@@ -102,15 +103,20 @@ export function Contact() {
                 </div>
                 <div>
                   <h3 className="mb-1">Prendre rendez-vous</h3>
-                  <a 
-                    href="https://www.doctolib.fr/dentiste/noisy-le-roi/marie-madeleine-junes-versailles/booking/motives?specialityId=1&telehealth=false&placeId=practice-69006&pid=practice-69006&profile_skipped=true&bookingFunnelSource=external_referral"
+                  <a
+                    href={DOCTOLIB_URL}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-primary hover:underline inline-flex items-center gap-2"
                   >
                     Réserver sur Doctolib
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+                      />
                     </svg>
                   </a>
                 </div>
@@ -121,7 +127,9 @@ export function Contact() {
           {/* Contact Form */}
           <Card className="p-6 shadow-lg">
             <h3 className="text-xl mb-2">Ou envoyez-nous un message</h3>
-            <p className="text-sm text-muted-foreground mb-6">Nous vous répondrons dans les plus brefs délais</p>
+            <p className="text-sm text-muted-foreground mb-6">
+              Nous vous répondrons dans les plus brefs délais
+            </p>
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
                 <Label htmlFor="name">Nom complet</Label>
@@ -183,12 +191,16 @@ export function Contact() {
                   <p className="text-primary">Votre message a bien été envoyé. Merci !</p>
                 )}
                 {status === "error" && (
-                  <p style={{ color: "var(--destructive)" }}>
+                  <p className="text-destructive">
                     Votre message n'a pas pu être envoyé. Écrivez-nous à{" "}
-                    <a href="mailto:drjunesmarie@gmail.com" style={{ textDecoration: "underline" }}>
-                      drjunesmarie@gmail.com
+                    <a href={`mailto:${EMAIL}`} className="underline">
+                      {EMAIL}
                     </a>{" "}
-                    ou appelez le 06 51 81 72 64.
+                    ou appelez le{" "}
+                    <a href={PHONE_HREF} className="underline">
+                      {PHONE_LABEL}
+                    </a>
+                    .
                   </p>
                 )}
               </div>

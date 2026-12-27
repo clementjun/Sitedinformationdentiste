@@ -5,18 +5,18 @@ const expertise = [
   {
     icon: GraduationCap,
     title: "Formation d'excellence",
-    description: "Diplôme de Docteur en Chirurgie Dentaire - Université Paris VI René Descartes"
+    description: "Diplôme de Docteur en Chirurgie Dentaire - Université Paris VI René Descartes",
   },
   {
     icon: Stethoscope,
     title: "Spécialisation parodontie",
-    description: "Cheffe de clinique Hospitalo-Universitaire en Parodontologie"
+    description: "Cheffe de clinique Hospitalo-Universitaire en Parodontologie",
   },
   {
     icon: Award,
     title: "Expertise reconnue",
-    description: "Spécialisation continue en Parodontie et Implantologie"
-  }
+    description: "Spécialisation continue en Parodontie et Implantologie",
+  },
 ];
 
 export function About() {
@@ -26,7 +26,7 @@ export function About() {
         {/* Title section */}
         <div className="text-center mb-12">
           <h2 className="mb-4">Dr Marie-Madeleine Junes</h2>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+          <p className="text-lg lg:text-xl text-muted-foreground max-w-3xl mx-auto">
             Une expertise reconnue au service de votre santé bucco-dentaire
           </p>
         </div>
@@ -39,7 +39,7 @@ export function About() {
               className="w-full h-full object-cover"
             />
           </div>
-          
+
           <div className="space-y-8 order-1 lg:order-2">
             {/* Expertise cards */}
             <div className="space-y-4">
@@ -61,15 +61,22 @@ export function About() {
             {/* Story section */}
             <div className="bg-white p-6 rounded-xl border border-border">
               <h3 className="text-lg mb-4">Mon parcours</h3>
-              <div className="space-y-4 text-sm text-muted-foreground">
+              <div className="space-y-4 text-muted-foreground">
                 <p>
-                  Précédemment à l'obtention de mon Diplôme de Docteur en Chirurgie Dentaire à l'Université de Paris VI, René Descartes, j'ai obtenu un diplôme de Technicienne en Analyses Médicales et Biologiques.
+                  Précédemment à l'obtention de mon Diplôme de Docteur en Chirurgie Dentaire à
+                  l'Université de Paris VI, René Descartes, j'ai obtenu un diplôme de Technicienne
+                  en Analyses Médicales et Biologiques.
                 </p>
                 <p>
-                  Sensibilisée dans mon cursus Hospitalier et Universitaire aux recherches des causes inflammatoires dans le développement des Maladies Parodontales, ce sujet fut choisi dès la rédaction de ma Thèse d'exercice Doctoral.
+                  Sensibilisée dans mon cursus Hospitalier et Universitaire aux recherches des
+                  causes inflammatoires dans le développement des Maladies Parodontales, ce sujet
+                  fut choisi dès la rédaction de ma Thèse d'exercice Doctoral.
                 </p>
                 <p>
-                  J'ai eu l'opportunité d'occuper un poste de Cheffe de clinique Hospitalo-Universitaire en Parodontologie, me permettant de développer une expertise reconnue dans ce domaine tout en enseignant à l'université et à l'Hôpital.
+                  J'ai eu l'opportunité d'occuper un poste de Cheffe de clinique
+                  Hospitalo-Universitaire en Parodontologie, me permettant de développer une
+                  expertise reconnue dans ce domaine tout en enseignant à l'université et à
+                  l'Hôpital.
                 </p>
               </div>
             </div>

@@ -1,131 +1,74 @@
 import { Menu, X } from "lucide-react";
-import { useState } from "react";
-import { Button } from "./ui/button";
+import { useEffect, useState } from "react";
+import { Link, NavLink, useLocation } from "react-router";
 import logo from "figma:asset/615e2b865a86e007cde88814c878b231bcbd7008.png";
+import { PAGES } from "../pages";
+import { BookingButton } from "./BookingButton";
+import { SectionLink } from "./SectionLink";
 
-interface HeaderProps {
-  onSectionClick?: (sectionId: string) => void;
-  onFAQClick?: () => void;
-}
+const sections = [
+  { id: "accueil", label: "Accueil" },
+  { id: "services", label: "Services" },
+  { id: "apropos", label: "À propos" },
+  { id: "contact", label: "Contact" },
+];
 
-export function Header({ onFAQClick, onSectionClick }: HeaderProps = {}) {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+export function Header() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const { key } = useLocation();
+  useEffect(() => setMenuOpen(false), [key]);
 
-  const scrollToSection = (id: string) => {
-    onSectionClick?.(id);
-    setMobileMenuOpen(false);
-  };
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => event.key === "Escape" && setMenuOpen(false);
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [menuOpen]);
 
-  const handleFAQClick = () => {
-    if (onFAQClick) {
-      onFAQClick();
-      setMobileMenuOpen(false);
-    }
-  };
+  const links = (className: string) => (
+    <>
+      {sections.map(({ id, label }) => (
+        <SectionLink key={id} section={id} className={className} onClick={() => setMenuOpen(false)}>
+          {label}
+        </SectionLink>
+      ))}
+      <NavLink to={PAGES.faq.path} className={`${className} aria-[current=page]:text-primary`}>
+        FAQ
+      </NavLink>
+    </>
+  );
 
   return (
     <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-border">
-      <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <nav aria-label="Navigation principale" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
-          <div className="flex items-center gap-3">
-            <img src={logo} alt="Dr MMJ Logo" className="h-10 w-auto" />
-            <span className="text-foreground">Dr M. M Junes</span>
+          <Link to="/" className="flex items-center gap-3 text-foreground">
+            <img src={logo} alt="" className="h-10 w-auto" />
+            <span className="font-medium">Dr M. M Junes</span>
+          </Link>
+
+          <div className="hidden md:flex items-center gap-5 lg:gap-8">
+            {links("py-2 text-foreground hover:text-primary transition-colors")}
+            <BookingButton />
           </div>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-8">
-            <button
-              onClick={() => scrollToSection("accueil")}
-              className="text-foreground hover:text-primary transition-colors"
-            >
-              Accueil
-            </button>
-            <button
-              onClick={() => scrollToSection("services")}
-              className="text-foreground hover:text-primary transition-colors"
-            >
-              Services
-            </button>
-            <button
-              onClick={() => scrollToSection("apropos")}
-              className="text-foreground hover:text-primary transition-colors"
-            >
-              À propos
-            </button>
-            <button
-              onClick={() => scrollToSection("contact")}
-              className="text-foreground hover:text-primary transition-colors"
-            >
-              Contact
-            </button>
-            <button
-              onClick={handleFAQClick}
-              className="text-foreground hover:text-primary transition-colors"
-            >
-              FAQ
-            </button>
-            <Button asChild>
-              <a
-                href="https://www.doctolib.fr/dentiste/noisy-le-roi/marie-madeleine-junes-versailles/booking/motives?specialityId=1&telehealth=false&placeId=practice-69006&pid=practice-69006&profile_skipped=true&bookingFunnelSource=external_referral"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Prendre rendez-vous
-              </a>
-            </Button>
-          </div>
-
-          {/* Mobile menu button */}
           <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 text-foreground hover:text-primary transition-colors"
+            type="button"
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-label={menuOpen ? "Fermer le menu" : "Ouvrir le menu"}
+            aria-expanded={menuOpen}
+            aria-controls="menu-mobile"
+            className="md:hidden p-2.5 -mr-2.5 text-foreground hover:text-primary transition-colors"
           >
-            {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            {menuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
 
-        {/* Mobile Navigation */}
-        {mobileMenuOpen && (
-          <div className="md:hidden py-4 space-y-4">
-            <button
-              onClick={() => scrollToSection("accueil")}
-              className="block w-full text-left px-4 py-2 text-foreground hover:text-primary hover:bg-secondary/50 rounded transition-colors"
-            >
-              Accueil
-            </button>
-            <button
-              onClick={() => scrollToSection("services")}
-              className="block w-full text-left px-4 py-2 text-foreground hover:text-primary hover:bg-secondary/50 rounded transition-colors"
-            >
-              Services
-            </button>
-            <button
-              onClick={() => scrollToSection("apropos")}
-              className="block w-full text-left px-4 py-2 text-foreground hover:text-primary hover:bg-secondary/50 rounded transition-colors"
-            >
-              À propos
-            </button>
-            <button
-              onClick={() => scrollToSection("contact")}
-              className="block w-full text-left px-4 py-2 text-foreground hover:text-primary hover:bg-secondary/50 rounded transition-colors"
-            >
-              Contact
-            </button>
-            <button
-              onClick={handleFAQClick}
-              className="block w-full text-left px-4 py-2 text-foreground hover:text-primary hover:bg-secondary/50 rounded transition-colors"
-            >
-              FAQ
-            </button>
-            <Button asChild className="w-full">
-              <a
-                href="https://www.doctolib.fr/dentiste/noisy-le-roi/marie-madeleine-junes-versailles/booking/motives?specialityId=1&telehealth=false&placeId=practice-69006&pid=practice-69006&profile_skipped=true&bookingFunnelSource=external_referral"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Prendre rendez-vous
-              </a>
-            </Button>
+        {menuOpen && (
+          <div id="menu-mobile" className="md:hidden pb-4">
+            {links(
+              "block px-4 py-3 text-foreground hover:text-primary hover:bg-secondary/50 rounded transition-colors",
+            )}
           </div>
         )}
       </nav>

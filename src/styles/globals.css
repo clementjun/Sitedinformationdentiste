@@ -1,4 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+@import 'tailwindcss';
+@import 'tw-animate-css';
 
 @custom-variant dark (&:is(.dark *));
 
@@ -10,14 +12,15 @@
   --card-foreground: #1a3a3a;
   --popover: #ffffff;
   --popover-foreground: #1a3a3a;
-  --primary: #6ba5a0;
+  --brand: #6ba5a0; /* vert clair : décor uniquement */
+  --primary: #357570; /* vert foncé : boutons et textes, 5,3:1 sur blanc */
   --primary-foreground: #ffffff;
   --secondary: #e8f4f3;
   --secondary-foreground: #1a3a3a;
   --muted: #e8f4f3;
-  --muted-foreground: #5a7979;
-  --accent: #6ba5a0;
-  --accent-foreground: #ffffff;
+  --muted-foreground: #4f6d6d;
+  --accent: #e8f4f3;
+  --accent-foreground: #1a3a3a;
   --destructive: #d4183d;
   --destructive-foreground: #ffffff;
   --border: rgba(107, 165, 160, 0.2);
@@ -26,7 +29,7 @@
   --switch-background: #cbced4;
   --font-weight-medium: 500;
   --font-weight-normal: 400;
-  --ring: #6ba5a0;
+  --ring: #357570;
   --chart-1: #6ba5a0;
   --chart-2: #8bbfba;
   --chart-3: #a4d4d0;
@@ -87,6 +90,7 @@
   --color-card-foreground: var(--card-foreground);
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
+  --color-brand: var(--brand);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
@@ -132,62 +136,83 @@
   }
 }
 
-/**
- * Base typography. This is not applied to elements which have an ancestor with a Tailwind text class.
- */
 @layer base {
-  :where(:not(:has([class*=' text-']), :not(:has([class^='text-'])))) {
-    h1 {
-      font-size: var(--text-2xl);
-      font-weight: var(--font-weight-medium);
-      line-height: 1.5;
-    }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: var(--font-weight-medium);
+    text-wrap: balance;
+  }
 
-    h2 {
-      font-size: var(--text-xl);
-      font-weight: var(--font-weight-medium);
-      line-height: 1.5;
-    }
+  h1 {
+    font-size: clamp(2.25rem, 1.6rem + 2.8vw, 3.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
 
-    h3 {
-      font-size: var(--text-lg);
-      font-weight: var(--font-weight-medium);
-      line-height: 1.5;
-    }
+  h2 {
+    font-size: clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem);
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+  }
 
-    h4 {
-      font-size: var(--text-base);
-      font-weight: var(--font-weight-medium);
-      line-height: 1.5;
-    }
+  h3 {
+    font-size: 1.25rem;
+    line-height: 1.35;
+  }
 
-    p {
-      font-size: var(--text-base);
-      font-weight: var(--font-weight-normal);
-      line-height: 1.5;
-    }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
 
-    label {
-      font-size: var(--text-base);
-      font-weight: var(--font-weight-medium);
-      line-height: 1.5;
-    }
+  /* Les ancres s'arrêtent sous l'en-tête fixe */
+  section[id] {
+    scroll-margin-top: 4rem;
+  }
+}
 
-    button {
-      font-size: var(--text-base);
-      font-weight: var(--font-weight-medium);
-      line-height: 1.5;
-    }
+@layer components {
+  .article {
+    max-width: 42rem;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+  }
 
-    input {
-      font-size: var(--text-base);
-      font-weight: var(--font-weight-normal);
-      line-height: 1.5;
-    }
+  .article h2 {
+    font-size: 1.625rem;
+    line-height: 1.3;
+  }
+
+  .article h2 + p,
+  .article h2 + h3 {
+    margin-top: 0.75rem;
+  }
+
+  .article section[id] {
+    scroll-margin-top: 6rem;
+  }
+
+  .page-enter {
+    animation: page-enter 240ms ease-out;
+  }
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
 html {
   font-size: var(--font-size);
-  scroll-behavior: smooth;
 }
