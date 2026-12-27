@@ -1,5 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
 @import 'tailwindcss';
+@import '@fontsource-variable/nunito-sans'; /* hébergée sur le site, sans appel à Google */
 @import 'tw-animate-css';
 
 @custom-variant dark (&:is(.dark *));
@@ -27,7 +27,7 @@
   --input: rgba(107, 165, 160, 0.2);
   --input-background: #f8fbfb;
   --switch-background: #cbced4;
-  --font-weight-medium: 500;
+  --font-weight-medium: 600;
   --font-weight-normal: 400;
   --ring: #357570;
   --chart-1: #6ba5a0;
@@ -66,7 +66,7 @@
   --border: rgba(107, 165, 160, 0.2);
   --input: rgba(107, 165, 160, 0.2);
   --ring: #6ba5a0;
-  --font-weight-medium: 500;
+  --font-weight-medium: 600;
   --font-weight-normal: 400;
   --chart-1: #6ba5a0;
   --chart-2: #8bbfba;
@@ -132,7 +132,7 @@
 
   body {
     @apply bg-background text-foreground;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    font-family: 'Nunito Sans Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
   }
 }
 
@@ -148,13 +148,13 @@
   h1 {
     font-size: clamp(2.25rem, 1.6rem + 2.8vw, 3.5rem);
     line-height: 1.1;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.015em;
   }
 
   h2 {
     font-size: clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem);
     line-height: 1.2;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.01em;
   }
 
   h3 {
