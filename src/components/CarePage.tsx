@@ -19,7 +19,7 @@ export function CarePage({
   title,
   intro,
   ctaTitle = "Parlons de votre situation",
-  ctaText = "Prenez rendez-vous pour une consultation personnalisée, à Versailles ou à Noisy-le-Roi.",
+  ctaText = "Prenez rendez-vous pour une consultation personnalisée, à Versailles, Noisy-le-Roi ou Paris 15e.",
   toc,
   children,
 }: CarePageProps) {

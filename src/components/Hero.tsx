@@ -30,7 +30,7 @@ export function Hero() {
         <div className="relative lg:col-start-2 lg:row-start-1 lg:row-span-4 lg:self-center">
           <img
             src={heroImage}
-            alt="Dr Marie-Madeleine Junes - Dentiste parodontiste spécialisée dans le traitement des maladies parodontales à Versailles et Noisy-le-Roi"
+            alt="Dr Marie-Madeleine Junes - Dentiste parodontiste spécialisée dans le traitement des maladies parodontales à Versailles, Noisy-le-Roi et Paris 15e"
             width={904}
             height={676}
             className="w-full h-auto aspect-[3/2] sm:aspect-[2/1] lg:aspect-auto lg:h-[600px] object-cover object-[50%_35%] rounded-2xl shadow-lg lg:shadow-2xl"
@@ -67,7 +67,7 @@ export function Hero() {
             </Button>
           </div>
           <p className="text-sm text-muted-foreground">
-            ✓ Rendez-vous disponibles rapidement • Cabinets à Versailles & Noisy-le-Roi
+            ✓ Rendez-vous disponibles rapidement • Cabinets à Versailles, Noisy-le-Roi & Paris 15e
           </p>
         </div>
       </div>

@@ -7,14 +7,15 @@ export interface Page {
   description: string;
 }
 
-const SUFFIX = "Dr Marie-Madeleine Junes, Versailles & Noisy-le-Roi";
+const SUFFIX = "Dr Marie-Madeleine Junes, Versailles, Noisy-le-Roi & Paris 15e";
 
 export const PAGES = {
   home: {
     path: "/",
-    title: "Dr Marie-Madeleine Junes - Dentiste Parodontiste à Versailles & Noisy-le-Roi",
+    title:
+      "Dr Marie-Madeleine Junes - Dentiste Parodontiste à Versailles, Noisy-le-Roi & Paris 15e",
     description:
-      "Spécialiste en parodontologie à Versailles et Noisy-le-Roi. Traitement des maladies parodontales sans douleur. Rendez-vous sur Doctolib. Cabinet moderne et expertise reconnue.",
+      "Spécialiste en parodontologie à Versailles, Noisy-le-Roi et Paris 15e. Traitement des maladies parodontales sans douleur. Rendez-vous sur Doctolib. Cabinet moderne et expertise reconnue.",
   },
   therapieParodontale: {
     path: "/soins/therapie-parodontale",

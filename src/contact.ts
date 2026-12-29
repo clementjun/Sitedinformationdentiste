@@ -35,7 +35,7 @@ export const CABINETS: Cabinet[] = [
     name: "Centre dentaire Cemedis Balard",
     street: "61 rue Balard",
     city: "75015 Paris",
-    days: "Jours de présence à confirmer",
+    days: "Tous les vendredis",
     phoneLabel: "01 40 60 88 10",
     phoneHref: "tel:+33140608810",
   },
