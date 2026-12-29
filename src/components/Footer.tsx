@@ -1,6 +1,6 @@
-import { MapPin, Phone, Mail } from "lucide-react";
+import { MapPin, Mail } from "lucide-react";
 import { Link } from "react-router";
-import { PHONE_HREF, PHONE_LABEL } from "../contact";
+import { CABINETS } from "../contact";
 import { PAGES } from "../pages";
 import { SectionLink } from "./SectionLink";
 import logo from "figma:asset/615e2b865a86e007cde88814c878b231bcbd7008.png";
@@ -99,33 +99,27 @@ export function Footer() {
           <div>
             <h2 className="mb-4 text-base tracking-normal">Contact</h2>
             <ul className="space-y-3 text-white/70">
-              <li className="flex items-start gap-2">
-                <MapPin className="w-4 h-4 mt-1 flex-shrink-0" />
-                <span>
-                  Cabinet Dentaire
-                  <br />
-                  37 rue des États Généraux
-                  <br />
-                  78000 Versailles (tous les mardis)
-                </span>
-              </li>
-              <li className="flex items-start gap-2">
-                <MapPin className="w-4 h-4 mt-1 flex-shrink-0" />
-                <span>
-                  4 rue André Lebourblanc
-                  <br />
-                  78590 Noisy le Roi (tous les lundis)
-                </span>
-              </li>
-              <li className="flex items-center gap-2">
-                <Phone className="w-4 h-4 flex-shrink-0" />
-                <a
-                  href={PHONE_HREF}
-                  className="inline-block py-1 hover:text-white transition-colors"
-                >
-                  {PHONE_LABEL}
-                </a>
-              </li>
+              {CABINETS.map((cabinet) => (
+                <li key={cabinet.name} className="flex items-start gap-2">
+                  <MapPin className="w-4 h-4 mt-1 flex-shrink-0" aria-hidden="true" />
+                  <div>
+                    <span className="text-white">{cabinet.name}</span>
+                    <br />
+                    {cabinet.street}
+                    <br />
+                    {cabinet.city}
+                    <br />
+                    {cabinet.days}
+                    <br />
+                    <a
+                      href={cabinet.phoneHref}
+                      className="inline-block py-1 hover:text-white transition-colors"
+                    >
+                      {cabinet.phoneLabel}
+                    </a>
+                  </div>
+                </li>
+              ))}
               <li className="flex items-center gap-2">
                 <Mail className="w-4 h-4 flex-shrink-0" />
                 <a
@@ -141,6 +135,20 @@ export function Footer() {
 
         <div className="border-t border-white/20 pt-8 text-center text-white/70">
           <p>© {currentYear} Dr M. M Junes. Tous droits réservés.</p>
+          <p className="mt-2 flex flex-wrap justify-center gap-x-6">
+            <Link
+              to={PAGES.mentionsLegales.path}
+              className="inline-block py-1 hover:text-white transition-colors"
+            >
+              Mentions légales
+            </Link>
+            <Link
+              to={PAGES.confidentialite.path}
+              className="inline-block py-1 hover:text-white transition-colors"
+            >
+              Confidentialité
+            </Link>
+          </p>
         </div>
       </div>
     </footer>

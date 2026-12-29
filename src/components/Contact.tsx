@@ -1,6 +1,8 @@
 import { useState, type FormEvent } from "react";
 import { MapPin, Phone, Mail } from "lucide-react";
-import { EMAIL, PHONE_HREF, PHONE_LABEL } from "../contact";
+import { Link } from "react-router";
+import { CABINETS, EMAIL, PHONE_HREF, PHONE_LABEL } from "../contact";
+import { PAGES } from "../pages";
 import { BookingButton } from "./BookingButton";
 import { Card } from "./ui/card";
 import { Button } from "./ui/button";
@@ -45,49 +47,36 @@ export function Contact() {
           {/* Contact Info */}
           <div className="space-y-6">
             <Card className="p-5 sm:p-6">
-              <div className="flex items-start gap-4">
-                <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
-                  <MapPin className="w-5 h-5 text-primary" />
+              {CABINETS.map((cabinet) => (
+                <div key={cabinet.name} className="flex items-start gap-4">
+                  <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
+                    <MapPin className="w-5 h-5 text-primary" aria-hidden="true" />
+                  </div>
+                  <div>
+                    <h3 className="text-lg">{cabinet.name}</h3>
+                    <p className="text-sm font-medium text-primary">{cabinet.days}</p>
+                    <p className="mt-1 text-muted-foreground">
+                      {cabinet.street}
+                      <br />
+                      {cabinet.city}
+                    </p>
+                    <a
+                      href={cabinet.phoneHref}
+                      className="inline-flex items-center gap-2 py-1 text-primary hover:underline underline-offset-4"
+                    >
+                      <Phone className="w-4 h-4" aria-hidden="true" />
+                      {cabinet.phoneLabel}
+                    </a>
+                  </div>
                 </div>
-                <div>
-                  <h3 className="mb-1">Adresses</h3>
-                  <p className="text-muted-foreground">
-                    Cabinet Dentaire
-                    <br />
-                    37 rue des États Généraux
-                    <br />
-                    78000 Versailles
-                    <br />
-                    (tous les mardis)
-                  </p>
-                  <p className="text-muted-foreground mt-3">
-                    4 rue André Lebourblanc
-                    <br />
-                    78590 Noisy le Roi
-                    <br />
-                    (tous les lundis)
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4">
-                <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
-                  <Phone className="w-5 h-5 text-primary" />
-                </div>
-                <div>
-                  <h3 className="mb-1">Téléphone</h3>
-                  <a href={PHONE_HREF} className="text-primary hover:underline underline-offset-4">
-                    {PHONE_LABEL}
-                  </a>
-                </div>
-              </div>
+              ))}
 
               <div className="flex items-start gap-4">
                 <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
                   <Mail className="w-5 h-5 text-primary" />
                 </div>
                 <div>
-                  <h3 className="mb-1">Email</h3>
+                  <h3 className="text-lg">Email</h3>
                   <a
                     href={`mailto:${EMAIL}`}
                     className="text-primary hover:underline underline-offset-4"
@@ -156,6 +145,18 @@ export function Contact() {
                 <label htmlFor="website">Ne pas remplir</label>
                 <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
               </div>
+
+              <p className="text-sm text-muted-foreground">
+                N'indiquez pas d'informations médicales. Vos données servent uniquement à vous
+                répondre :{" "}
+                <Link
+                  to={PAGES.confidentialite.path}
+                  className="text-primary underline underline-offset-4"
+                >
+                  politique de confidentialité
+                </Link>
+                .
+              </p>
 
               <Button type="submit" className="w-full" disabled={status === "sending"}>
                 {status === "sending" ? "Envoi en cours…" : "Envoyer le message"}

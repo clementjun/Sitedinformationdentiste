@@ -52,4 +52,16 @@ export const PAGES = {
     description:
       "Tarifs, remboursement, intérêt d'une thérapie parodontale : les réponses aux questions fréquentes des patients du Dr Junes.",
   },
+  mentionsLegales: {
+    path: "/mentions-legales",
+    title: `Mentions légales - ${SUFFIX}`,
+    description:
+      "Éditeur, hébergeur et informations professionnelles du site du Dr Marie-Madeleine Junes.",
+  },
+  confidentialite: {
+    path: "/confidentialite",
+    title: `Politique de confidentialité - ${SUFFIX}`,
+    description:
+      "Comment les données envoyées par le formulaire de contact du site du Dr Junes sont utilisées et protégées.",
+  },
 } satisfies Record<string, Page>;

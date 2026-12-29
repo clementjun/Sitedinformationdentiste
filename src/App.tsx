@@ -3,12 +3,14 @@ import { BrowserRouter, Route, Routes, useLocation } from "react-router";
 import { About } from "./components/About";
 import { AlignementDentaire } from "./components/AlignementDentaire";
 import { AssainissementParodontal } from "./components/AssainissementParodontal";
+import { Confidentialite } from "./components/Confidentialite";
 import { Contact } from "./components/Contact";
 import { EsthetiqueDentaire } from "./components/EsthetiqueDentaire";
 import { FAQ } from "./components/FAQ";
 import { Footer } from "./components/Footer";
 import { Header } from "./components/Header";
 import { Hero } from "./components/Hero";
+import { MentionsLegales } from "./components/MentionsLegales";
 import { MobileActionBar } from "./components/MobileActionBar";
 import { NotFound } from "./components/NotFound";
 import { Services } from "./components/Services";
@@ -62,6 +64,8 @@ function Site() {
           <Route path={PAGES.esthetiqueDentaire.path} element={<EsthetiqueDentaire />} />
           <Route path={PAGES.alignementDentaire.path} element={<AlignementDentaire />} />
           <Route path={PAGES.faq.path} element={<FAQ />} />
+          <Route path={PAGES.mentionsLegales.path} element={<MentionsLegales />} />
+          <Route path={PAGES.confidentialite.path} element={<Confidentialite />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
